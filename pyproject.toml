@@ -1,0 +1,41 @@
+[project]
+name = "mcp-google-admin"
+version = "0.1.0"
+description = "MCP server for Google Workspace administration (Directory, Reports, Groups Settings, Data Transfer APIs)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=4.2",
+    "httpx>=0.27",
+    "tenacity>=8.2",
+]
+
+[project.scripts]
+mcp-google-admin = "mcp_google_admin.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_google_admin"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
