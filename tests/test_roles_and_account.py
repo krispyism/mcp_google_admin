@@ -3,7 +3,7 @@ from conftest import sent_json
 from fastmcp.exceptions import ToolError
 
 from mcp_google_admin.client import DIRECTORY
-from mcp_google_admin.tools.account import get_account_info
+from mcp_google_admin.tools.account import get_account_info, get_user_schemas
 from mcp_google_admin.tools.roles import (
     get_role_assignments,
     manage_admin_roles,
@@ -64,3 +64,8 @@ async def test_account_info_combines_customer_domains_and_aliases(api):
 async def test_empty_privileges_are_rejected(api):
     with pytest.raises(ToolError, match=r"can't be empty"):
         await manage_admin_roles("update", role_id="r1", privileges=[])
+
+
+async def test_no_custom_schemas_returns_empty_list(api):
+    api.get(f"{CUSTOMER}/schemas").respond(json={"kind": "admin#directory#schemas", "etag": "e"})
+    assert await get_user_schemas() == {"schemas": []}

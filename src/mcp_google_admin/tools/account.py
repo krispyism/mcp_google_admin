@@ -29,4 +29,5 @@ async def get_user_schemas() -> dict[str, Any]:
     searched with get_users query="schemaName.fieldName=value"; get_users
     projection="full" returns their values under customSchemas."""
     client = get_client()
-    return await client.get(f"{DIRECTORY}/customer/{client.customer_id}/schemas")
+    data = await client.get(f"{DIRECTORY}/customer/{client.customer_id}/schemas")
+    return {"schemas": data.get("schemas", [])}  # Google omits the key when there are none

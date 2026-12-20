@@ -32,8 +32,10 @@ async def get_calendar_resources(
     - resource_type: "rooms" (bookable rooms and equipment), "buildings" or "features"
       (e.g. "Projector", "Whiteboard").
     - resource_id: the resourceId, buildingId or feature name. Returns that one item.
-    - query (rooms only): e.g. "buildingId=HQ", "resourceCategory=CONFERENCE_ROOM",
-      "capacity>=10", "resourceName:board*". Combine with AND / OR.
+    - query (rooms only): e.g. "buildingId=hq", "resourceCategory=CONFERENCE_ROOM",
+      "capacity=8", "resourceName:board*". = is exact match, : contains, :prefix* starts
+      with. Combine clauses with AND. Google rejects OR and range operators (capacity>=10),
+      so for "at least N seats" list the rooms and compare capacity yourself.
     - Pagination: max_results 1-500, page_token, or fetch_all=true.
     Room emails (resourceEmail) are what users invite to book a room.
     """

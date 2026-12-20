@@ -126,8 +126,9 @@ async def get_chromeos_devices(
     if include_child_org_units and not org_unit_path:
         raise ToolError("include_child_org_units requires org_unit_path.")
     filters = {
-        # These two endpoints want the path without its leading "/".
-        "orgUnitPath": org_unit_path.lstrip("/") if org_unit_path else None,
+        # Google documents this without the leading "/", but the count endpoint rejects
+        # that form (INVALID_OU_ID); both endpoints accept the full path.
+        "orgUnitPath": org_unit_path,
         "includeChildOrgunits": "true" if include_child_org_units else None,
     }
     if count_only:
