@@ -120,8 +120,10 @@ async def get_usage_report(
 ) -> dict[str, Any]:
     """Get daily usage statistics for the whole account, or per user.
 
-    - date: "YYYY-MM-DD" in Pacific time. Data usually lags a few days; recent dates may
-      come back with "warnings" saying data is not (yet) available. Try an earlier date.
+    - date: "YYYY-MM-DD" in Pacific time. Data usually lags a few days: a date with no
+      data yet fails with "Data for dates later than <date> is not yet available", and a
+      date with partial data comes back with "warnings" naming the missing apps. Use an
+      earlier date for complete numbers.
     - user_key: omit for account-wide totals; "all" for every user; or one user's email.
     - parameters: limit the stats returned, comma-separated "app:name", e.g.
       "accounts:num_users,accounts:num_30day_logins,gmail:num_emails_received,

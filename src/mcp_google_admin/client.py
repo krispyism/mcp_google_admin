@@ -84,6 +84,19 @@ def _parse_json(response: httpx.Response) -> dict[str, Any]:
         ) from None
 
 
+# Google tags every object with its type and a cache version (calendar resources spell it
+# "etags"). No tool uses them, and they are about half of a typical response.
+API_METADATA_KEYS = {"kind", "etag", "etags"}
+
+
+def _strip_metadata(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _strip_metadata(v) for k, v in value.items() if k not in API_METADATA_KEYS}
+    if isinstance(value, list):
+        return [_strip_metadata(item) for item in value]
+    return value
+
+
 def _error_from_response(response: httpx.Response) -> GoogleAPIError:
     try:
         error = response.json().get("error", {})
@@ -214,7 +227,7 @@ class GoogleAdminClient:
                         if _is_retryable(method, response, error):
                             raise _Retryable(error)
                         raise error
-                    return _parse_json(response)
+                    return _strip_metadata(_parse_json(response))
         except RetryError as exhausted:
             last = exhausted.last_attempt.exception()
             if isinstance(last, _Retryable):

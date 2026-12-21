@@ -36,7 +36,7 @@ async def test_count_only_uses_count_endpoint_with_filter(api):
         count_only=True, query="status:provisioned", org_unit_path="/Sales"
     )
     assert result == {"count": "7"}
-    assert sent_params(route) == {"orgUnitPath": "Sales", "filter": "status:provisioned"}
+    assert sent_params(route) == {"orgUnitPath": "/Sales", "filter": "status:provisioned"}
 
 
 async def test_count_only_with_paging_is_rejected(api):

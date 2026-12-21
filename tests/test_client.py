@@ -176,3 +176,14 @@ async def test_post_connect_error_is_retried(api):
     )
     await get_client().post(URL, {})
     assert route.call_count == 2
+
+
+async def test_kind_and_etag_are_stripped_at_every_level(api):
+    api.get(URL).respond(
+        json={
+            "kind": "admin#directory#users",
+            "etag": '"e1"',
+            "users": [{"kind": "admin#directory#user", "etags": '"e2"', "id": "1"}],
+        }
+    )
+    assert await get_client().get(URL) == {"users": [{"id": "1"}]}
